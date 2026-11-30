@@ -36,6 +36,10 @@ enum class TokenType {
     EqualEqual,
     LessThan,
     GreaterThan,
+    LessThanEqual,
+    GreaterThanEqual,
+    Bang,
+    NotEqual,
 
     // punctuation
     OpenCurlyBracket,

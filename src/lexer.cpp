@@ -107,8 +107,6 @@ std::vector<Token> Lexer::tokenize() {
                 case '-': type = TokenType::Minus; break;
                 case '/': type = TokenType::Divide; break;
                 case '*': type = TokenType::Multiply; break;
-                case '<': type = TokenType::LessThan; break;
-                case '>': type = TokenType::GreaterThan; break;
                 case '%': type = TokenType::Mod; break;
                 case '{': type = TokenType::OpenCurlyBracket; break;
                 case '}': type = TokenType::CloseCurlyBracket; break;
@@ -124,6 +122,33 @@ std::vector<Token> Lexer::tokenize() {
                         type = TokenType::EqualEqual;
                     } else {
                         type = TokenType::Assign;
+                    }
+                    break;
+                }
+                case '<': {
+                    if (peek() == '=') {
+                        advance();
+                        type = TokenType::LessThanEqual;
+                    } else {
+                        type = TokenType::LessThan;
+                    }
+                    break;
+                }
+                case '>': {
+                    if (peek() == '=') {
+                        advance();
+                        type = TokenType::GreaterThanEqual;
+                    } else {
+                        type = TokenType::GreaterThan;
+                    }
+                    break;
+                }
+                case '!': {
+                    if (peek() == '=') {
+                        advance();
+                        type = TokenType::NotEqual;
+                    } else {
+                        type = TokenType::Bang;
                     }
                     break;
                 }

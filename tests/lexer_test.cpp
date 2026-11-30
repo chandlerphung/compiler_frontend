@@ -70,6 +70,13 @@ TEST(TokenizationCheck, NoWhitespaceCheck) {
     ASSERT_EQ(tokens.size(), 7u);
 }
 
+TEST(TokenizationCheck, WhitespaceCheck) {
+    Lexer lexer("\t\r x + 1");
+    const auto tokens = lexer.tokenize();
+
+    ASSERT_EQ(tokens.size(), 4u);
+}
+
 TEST(TokenizationCheck, EqualEqualCheck) {
 
     Lexer lexer("a == b");
