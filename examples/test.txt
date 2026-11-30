@@ -1,2 +1,1 @@
-int a = 5 @ 3;
-int b = $;
+x // hi\ny

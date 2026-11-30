@@ -106,3 +106,25 @@ TEST(TokenizationCheck, ContinueAfterErrors) {
     EXPECT_EQ(tokens[2].type, TokenType::Error);
     EXPECT_EQ(tokens[3].type, TokenType::EndOfFile);
 }
+
+TEST(TokenizationCheck, CommentCheck) {
+    Lexer lexer("//this is a comment\nint a = 42;");
+    const auto tokens = lexer.tokenize();
+
+    ASSERT_EQ(tokens.size(), 6u);
+}
+
+TEST(TokenizationCheck, CommentCheckNoNewline) {
+    Lexer lexer("//this is a comment int a = 42;");
+    const auto tokens = lexer.tokenize();
+
+    ASSERT_EQ(tokens.size(), 1u);
+}
+
+TEST(TokenizationCheck, DivideCheckNotComment) {
+    Lexer lexer("a / b");
+    const auto tokens = lexer.tokenize();
+
+    ASSERT_EQ(tokens.size(), 4u);
+    EXPECT_EQ(tokens[1].type, TokenType::Divide);
+}

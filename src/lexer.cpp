@@ -105,7 +105,6 @@ std::vector<Token> Lexer::tokenize() {
             switch (letter) {
                 case '+': type = TokenType::Plus; break;
                 case '-': type = TokenType::Minus; break;
-                case '/': type = TokenType::Divide; break;
                 case '*': type = TokenType::Multiply; break;
                 case '%': type = TokenType::Mod; break;
                 case '{': type = TokenType::OpenCurlyBracket; break;
@@ -150,6 +149,15 @@ std::vector<Token> Lexer::tokenize() {
                     } else {
                         type = TokenType::Bang;
                     }
+                    break;
+                }
+                case '/': {
+                    if (peek() == '/') {
+                        advance();
+                        while (!(isAtEnd()) && (peek() != '\n')) advance();
+                        continue;
+                    }
+                    type = TokenType::Divide;
                     break;
                 }
                 default: {
