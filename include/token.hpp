@@ -1,0 +1,65 @@
+#ifndef TOKEN_HPP
+#define TOKEN_HPP
+
+#include <string_view>
+
+enum class TokenType {
+    // keywords
+    Int,
+    Double,
+    Char,
+    Bool,
+    If,
+    Else,
+    Switch,
+    Case,
+    For,
+    While,
+    Break,
+    Continue,
+    Return,
+
+    // literals
+    IntegerLiteral,
+    FloatingLiteral,
+    CharacterLiteral,
+    StringLiteral,
+    BooleanLiteral,
+    
+    // operators
+    Plus,
+    Minus,
+    Divide,
+    Multiply,
+    Mod,
+    Assign,
+    EqualEqual,
+    LessThan,
+    GreaterThan,
+
+    // punctuation
+    OpenCurlyBracket,
+    CloseCurlyBracket,
+    OpenBracket,
+    CloseBracket,
+    OpenParenthesis,
+    CloseParenthesis,
+    Semicolon,
+    Comma,
+
+    // identifier
+    Identifier,
+
+    // special cases
+    EndOfFile,
+    Error
+};
+
+struct Token {
+    TokenType type = TokenType::Error;
+    std::string_view lexeme{};
+    unsigned line = 1;
+    unsigned column = 1;
+};
+
+#endif
