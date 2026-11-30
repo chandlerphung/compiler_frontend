@@ -28,3 +28,13 @@ TEST(FileReading, EmptyFileReturnsEmptyString) {
 TEST(FileReading, MissingFileThrows) {
     EXPECT_THROW(readFile("non_existant_file.txt"), std::runtime_error);
 }
+
+TEST(CharacterHelpers, CharacterChecks) {
+    EXPECT_TRUE(isAlphabetical('a'));
+    EXPECT_TRUE(isAlphabetical('Z'));
+    EXPECT_FALSE(isAlphabetical('4'));
+    EXPECT_TRUE(isDigit('7'));
+    EXPECT_FALSE(isDigit('x'));
+    EXPECT_TRUE(isAlphabeticalNumerical('4'));
+    EXPECT_TRUE(isWhiteSpace('\t'));
+}
