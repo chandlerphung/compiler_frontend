@@ -2,6 +2,7 @@
 #include <string_view>
 
 #include "../include/utils.hpp"
+#include "../include/lexer.hpp"
 
 int main(int argc, char* argv[]) {
 
@@ -17,6 +18,7 @@ int main(int argc, char* argv[]) {
         std::cerr << "error: " << e.what() << '\n';
         return 1; 
     }
+
 
     return 0;
 }
