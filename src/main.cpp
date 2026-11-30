@@ -13,12 +13,17 @@ int main(int argc, char* argv[]) {
 
     try {
         std::string src = readFile(std::string_view(argv[1]));
-        std::cout << src << '\n';
+        Lexer lexer(src);
+        const auto tokens = lexer.tokenize();
+
+        for (auto token : tokens) {
+            std::cout << token << '\n';
+        }
+        
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << '\n';
         return 1; 
     }
-
 
     return 0;
 }

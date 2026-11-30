@@ -2,6 +2,7 @@
 #define TOKEN_HPP
 
 #include <string_view>
+#include <ostream>
 
 enum class TokenType {
     // keywords
@@ -59,11 +60,15 @@ enum class TokenType {
     Error
 };
 
+std::ostream& operator<<(std::ostream& os, const TokenType& type);
+
 struct Token {
     TokenType type = TokenType::Error;
     std::string_view lexeme{};
     unsigned line = 1;
     unsigned column = 1;
 };
+
+std::ostream& operator<<(std::ostream& os, const Token& token);
 
 #endif

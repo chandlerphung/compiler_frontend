@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_library(utils src/utils.cpp)
 add_library(lexer src/lexer.cpp)
+add_library(token src/token.cpp)
 
 add_executable(app 
     src/main.cpp 
@@ -16,6 +17,7 @@ add_executable(app
 target_link_libraries(app 
     utils
     lexer
+    token
 )
 
 # test cases
@@ -32,5 +34,6 @@ add_executable(test_cases
 target_link_libraries(test_cases
     utils
     lexer
+    token
     GTest::gtest_main
 )
