@@ -15,7 +15,9 @@ class Parser {
         bool isAtEnd() const;
         const Token& peek() const;
         const Token& advance();
-        BaseNode* parsePrimary();
+        BaseNode* parseValue();
+        BaseNode* parseMulDiv();
+        BaseNode* parseAddSub();
 
     public:
         explicit Parser(const std::vector<Token>& tokens);

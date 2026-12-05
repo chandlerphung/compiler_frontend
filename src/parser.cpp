@@ -22,7 +22,7 @@ const Token& Parser::advance() {
     return token;
 }
 
-BaseNode* Parser::parsePrimary() {
+BaseNode* Parser::parseValue() {
     const Token& token = peek();
 
     switch (token.type) {
@@ -39,6 +39,31 @@ BaseNode* Parser::parsePrimary() {
     }
 }
 
+BaseNode* Parser::parseMulDiv() {
+    BaseNode* left = parseValue();
+
+    while ((peek().type == TokenType::Multiply) || 
+           (peek().type == TokenType::Divide) || 
+           (peek().type == TokenType::Mod)) {
+        TokenType op = advance().type;
+        BaseNode* right = parseValue();
+        left = new BinaryNode(left, op, right);
+    }
+    return left;
+}
+
+BaseNode* Parser::parseAddSub() {
+    BaseNode* left = parseMulDiv();
+
+    while ((peek().type == TokenType::Plus) || 
+           (peek().type == TokenType::Minus)) {
+        TokenType op = advance().type;
+        BaseNode* right = parseMulDiv();
+        left = new BinaryNode(left, op, right);
+    }
+    return left;
+}
+
 BaseNode* Parser::parseExpression() {
-    return parsePrimary();
+    return parseAddSub();
 }
